@@ -1,0 +1,19 @@
+services:
+  group-vps:
+    build: .
+    image: group-vps:latest
+    container_name: group-vps
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: UTC
+      DOCKER_HOST: unix:///var/run/docker.sock
+    # Keep this path identical on host and in container: Docker runtime bind mounts
+    # are resolved by the host Docker daemon, not by this container.
+    working_dir: /opt/group-vps
+    volumes:
+      - ./:/opt/group-vps
+      - /var/run/docker.sock:/var/run/docker.sock
+    security_opt:
+      - no-new-privileges:true
+    init: true

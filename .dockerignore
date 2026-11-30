@@ -1,0 +1,10 @@
+.env
+.git
+.venv
+venv
+__pycache__
+*.pyc
+data
+backups
+upload_bots
+suspicious_files

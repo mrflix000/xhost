@@ -1,0 +1,23 @@
+[Unit]
+Description=GROUP VPS Telegram Hosting Platform
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=groupvps
+Group=groupvps
+WorkingDirectory=/opt/group-vps
+EnvironmentFile=/opt/group-vps/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/group-vps/app.py
+Restart=always
+RestartSec=8
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/group-vps
+
+[Install]
+WantedBy=multi-user.target

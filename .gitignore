@@ -1,0 +1,12 @@
+.env
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/
+backups/
+upload_bots/
+suspicious_files/
+*.sqlite3
+*.db
